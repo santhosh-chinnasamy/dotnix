@@ -95,7 +95,7 @@ Alt+Space is Hex's hold/toggle key; a modifier-free key avoids Electron menus be
 
 ## Session & lock
 
-`Super + Ctrl + L` locks with **hyprlock** — fingerprint first, password as fallback. The same screen covers the idle timeout and suspend (hypridle), and DMS's power-menu lock (repointed via `customPowerActionLock`); boot/login stays with GDM. Declarative config: `users/santhosh/modules/hyprlock.nix`; fingerprint PAM: `pam.services.hyprlock` in `hosts/thinkpad/configuration.nix`.
+`Super + Ctrl + L` locks with **hyprlock** — fingerprint first, password as fallback. The same screen covers the idle timeout and suspend (hypridle), and DMS's power-menu lock (repointed via `customPowerActionLock`); boot/login stays with greetd. Declarative config: `users/santhosh/modules/hyprlock.nix`; fingerprint PAM: `pam.services.hyprlock` in `hosts/thinkpad/configuration.nix`.
 
 ## Auth popups (polkit)
 

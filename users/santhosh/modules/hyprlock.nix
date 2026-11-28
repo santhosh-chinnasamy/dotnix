@@ -1,7 +1,7 @@
 {
   # hyprlock: the single in-session lock screen.
   #
-  # GDM stays the boot/login greeter. Every in-session lock path — Super+Ctrl+L,
+  # greetd + tuigreet is the boot/login greeter. Every in-session lock path — Super+Ctrl+L,
   # hypridle's idle timeout and suspend hook, and DMS's power-menu lock
   # (customPowerActionLock) — lands here. Fingerprint support comes from the
   # fprintd-first PAM service in hosts/thinkpad/configuration.nix
