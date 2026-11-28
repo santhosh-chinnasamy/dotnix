@@ -19,7 +19,7 @@ Super is the Windows / Command key.
 | DMS | Grouped cheatsheet — every Hyprland bind, grouped by feature | Floating `KEYBINDS.md` |
 | Noctalia / none | Floating `KEYBINDS.md` | — |
 
-Walker (`Super + Space`, tools `!`) remains the launcher — not the app switcher.
+Launcher is `Super + Space` — Walker or DMS spotlight via `custom.desktop.launcher` (tools `!` and symbols `.` stay on Walker either way).
 
 ## Screenshots & recording (Mac-like)
 
@@ -27,13 +27,12 @@ Shell-agnostic stack: **Satty** (annotate), **wl-screenrec** (region/monitor/win
 
 | Keys | Action |
 | --- | --- |
-| Super + Shift + 3 | Fullscreen → Satty (annotate / save / copy) |
-| Super + Shift + 4 | Region → Satty |
-| Super + Shift + 5 | Recording menu: **Region / Monitor / Window** (then click to pick) |
-| Print / Shift + Print | Quick shell screenshot (DMS or grimblast) |
-| Alt + Print | Start/stop region recording directly (no menu) |
-| Super + Ctrl + Print | OCR region → clipboard |
+| Print / F10 | Region → Satty (annotate / save / copy) |
+| Shift + Print / F9 | Fullscreen → Satty |
+| Super + Shift + 3 / Super + Shift + 4 | Fullscreen / region → Satty (Mac muscle memory) |
+| Super + Shift + 5 | Recording menu: **Region / Monitor / Window** (re-run to stop) |
 | Super + Print | Color picker |
+| Super + Ctrl + Print | OCR region → clipboard |
 
 Recording menu: `slurp` shows the picker — drag a region, click a monitor, or click a window. While a recording runs, any recording key stops it. Saved to `~/Videos/screenrecording-<timestamp>.mp4` (no overlay, start/stop notification only).
 
@@ -82,17 +81,17 @@ Hyprland owns the keys — the shortcuts set in Hex Settings are not used on Hyp
 | Keys | Action |
 | --- | --- |
 | Alt + Space | Toggle dictation (Hex portal shortcut) |
-| F9 (hold) | Dictation while held (CLI) |
-| Super + Ctrl + X | Toggle dictation (CLI) |
+| Super + F9 (hold) | Dictation while held (CLI) |
 | Super + Ctrl + Shift + X | Cancel dictation |
-| F10 | Dictation that pastes with Ctrl+Shift+V (terminals) |
-| F12 | Annotate |
-| Super + Ctrl + Alt + X | Hex settings window |
+| Super + F10 | Dictation that pastes with Ctrl+Shift+V (terminals) |
+| Super + F12 | Annotate |
 | Ctrl + Alt + V | Paste last dictation (Hex default) |
+
+Hex settings live in the Walker tools menu (`Super + Shift + Space`).
 
 Hex runs on the CPU backend (`transcription_device = cpu`): the Intel Vulkan path produced empty live transcriptions.
 
-Alt+Space is Hex's hold/toggle key; a modifier-free key avoids Electron menus being triggered by the Alt release. DMS spotlight moved to `Super + Alt + Space`.
+Alt+Space is Hex's hold/toggle key; a modifier-free key avoids Electron menus being triggered by the Alt release.
 
 ## Session & lock
 
