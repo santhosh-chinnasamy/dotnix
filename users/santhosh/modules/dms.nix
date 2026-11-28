@@ -155,17 +155,18 @@ in
         launcherLogoMode = "os";
 
         # Dash (clock click): cards fill the overview grid left-to-right.
-        # sysmon sits under the clock so the middle column isn't empty.
+        # Clock + sysmon form a slim header row (2x1 each renders cleanly;
+        # taller boxes wrap the big digital time and squeeze the bars).
         dashCards = [
           {
             id = "clock";
             w = 2;
-            h = 2;
+            h = 1;
           }
           {
             id = "sysmon";
             w = 2;
-            h = 2;
+            h = 1;
           }
           {
             id = "notifications";
