@@ -13,7 +13,7 @@ let
 
     [[entries]]
     text = "Activity (btop)"
-    value = "floating-tui btop --force-utf"
+    value = "floating-tui btop"
     icon = "utilities-system-monitor"
 
     [[entries]]

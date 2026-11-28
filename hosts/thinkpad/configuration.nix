@@ -39,7 +39,9 @@
   time.timeZone = "Asia/Kolkata";
 
   # Select internationalisation properties.
-  i18n.defaultLocale = "en_IN";
+  # glibc has no en_IN.UTF-8 (only en_IN/ISO-8859-1), so the default must be
+  # a UTF-8 locale for btop/ghostty. Regional formats stay en_IN.
+  i18n.defaultLocale = "en_US.UTF-8";
 
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "en_IN";

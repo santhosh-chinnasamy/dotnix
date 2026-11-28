@@ -23,7 +23,7 @@ hl.bind(main_mod .. " + SHIFT + slash", hl.dsp.exec_cmd("1password"), { descript
 hl.bind(main_mod .. " + SHIFT + G", hl.dsp.exec_cmd("Telegram"), { description = "Telegram" })
 
 -- Floating TUIs / tools menu
-hl.bind(main_mod .. " + SHIFT + T", hl.dsp.exec_cmd("floating-tui btop --force-utf"), {
+hl.bind(main_mod .. " + SHIFT + T", hl.dsp.exec_cmd("floating-tui btop"), {
 	description = "Activity (btop)",
 })
 hl.bind(main_mod .. " + SHIFT + ALT + G", hl.dsp.exec_cmd("floating-tui lazygit"), { description = "Lazygit" })
