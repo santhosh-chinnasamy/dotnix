@@ -278,14 +278,8 @@ hl.bind(main_mod .. " + F12", hl.dsp.global("anomaly.hex:capture"), {
 hl.bind(main_mod .. " + F10", hl.dsp.global("anomaly.hex:terminal-paste"), {
 	description = "Dictation into terminal (Hex)",
 })
-hl.bind(main_mod .. " + CTRL + X", hl.dsp.exec_cmd("hex dictation toggle"), {
-	description = "Toggle dictation",
-})
 hl.bind(main_mod .. " + CTRL + SHIFT + X", hl.dsp.exec_cmd("hex dictation cancel"), {
 	description = "Cancel dictation",
-})
-hl.bind(main_mod .. " + CTRL + ALT + X", hl.dsp.exec_cmd("hex window show settings"), {
-	description = "Hex settings",
 })
 hl.bind(main_mod .. " + F9", hl.dsp.exec_cmd("hex dictation start"), {
 	description = "Dictation start (hold)",
@@ -298,14 +292,28 @@ hl.bind(main_mod .. " + F9", hl.dsp.exec_cmd("hex dictation stop"), {
 })
 
 --------------------------------------------------------------------
--- Capture (Mac-like Super+Shift+3/4/5 + Satty/wl-screenrec)
+-- Capture: one tool per key family.
+-- Satty (annotate) on Print + F9/F10 + Super+Shift+3/4, recording on
+-- Super+Shift+5, color on Super+Print, OCR on Super+Ctrl+Print.
+-- Hex lives on Super+Fn above, so bare F9/F10 are free for screenshots.
 --------------------------------------------------------------------
+-- Print family ( laptop key convenience, same targets as the Fn keys )
+hl.bind("Print", hl.dsp.exec_cmd("hypr-screenshot-region"), {
+	description = "Screenshot region → Satty",
+})
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hypr-screenshot-full"), {
+	description = "Screenshot full → Satty",
+})
 hl.bind(main_mod .. " + Print", hl.dsp.exec_cmd("pkill hyprpicker || hyprpicker -a"), {
 	description = "Color picker",
 })
 hl.bind(main_mod .. " + CTRL + Print", hl.dsp.exec_cmd("hypr-ocr"), { description = "OCR region" })
-hl.bind("ALT + Print", hl.dsp.exec_cmd("hypr-screenrecord toggle"), {
-	description = "Toggle region recording",
+-- Bare function keys
+hl.bind("F9", hl.dsp.exec_cmd("hypr-screenshot-full"), {
+	description = "Screenshot full → Satty",
+})
+hl.bind("F10", hl.dsp.exec_cmd("hypr-screenshot-region"), {
+	description = "Screenshot region → Satty",
 })
 -- macOS Command+Shift+3/4/5 equivalents
 hl.bind(main_mod .. " + SHIFT + 3", hl.dsp.exec_cmd("hypr-screenshot-full"), {
@@ -315,14 +323,7 @@ hl.bind(main_mod .. " + SHIFT + 4", hl.dsp.exec_cmd("hypr-screenshot-region"), {
 	description = "Screenshot region → Satty",
 })
 hl.bind(main_mod .. " + SHIFT + 5", hl.dsp.exec_cmd("hypr-screenrecord menu"), {
-	description = "Record region / monitor / window",
-})
--- Bare function keys (Hex moved to Super+Fn): Satty annotate flow
-hl.bind("F9", hl.dsp.exec_cmd("hypr-screenshot-full"), {
-	description = "Screenshot full → Satty",
-})
-hl.bind("F10", hl.dsp.exec_cmd("hypr-screenshot-region"), {
-	description = "Screenshot region → Satty",
+	description = "Record region / monitor / window (re-run to stop)",
 })
 
 --------------------------------------------------------------------
