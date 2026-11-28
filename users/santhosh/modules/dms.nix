@@ -68,7 +68,9 @@ in
         # Theming & Appearance
         currentThemeName = "dynamic";
         currentThemeCategory = "dynamic";
-        matugenScheme = "scheme-neutral";
+        # Follow the wallpaper (tonal-spot = balanced Material You color).
+        # Override back to "scheme-neutral" for a flat grey look.
+        matugenScheme = "scheme-tonal-spot";
         widgetBackgroundColor = "sth";
         widgetColorMode = "colorful";
         cornerRadius = 12;
@@ -236,6 +238,10 @@ in
         screenPreferences = {
           wallpaper = [ "all" ];
         };
+        # Fallback wallpaper (store path, always present on fresh logins).
+        # DMS only imports this while the session has no wallpaper set —
+        # picking one via the Wallpaper tab still wins and persists.
+        wallpaperPath = "${../assets/wallpaper.jpeg}";
         displayProfileAutoSelect = true;
 
         # Typography & Cursor
@@ -420,10 +426,9 @@ in
               displayPreferences = [
                 "all"
               ];
+              # Theme colors follow the wallpaper (Material You contrast keeps
+              # text readable). The custom hex colors below are dead while true.
               useThemeColors = true;
-              timeColor = "#2196f3";
-              dateColor = "#03a9f4";
-              dayColor = "#03a9f4";
             };
           }
         ];
