@@ -28,7 +28,11 @@
   };
 
   fonts = {
-    packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
+    packages = with pkgs; [
+      nerd-fonts.jetbrains-mono
+      # Noto covers Tamil + other Indic scripts (DejaVu has no Tamil glyphs).
+      noto-fonts
+    ];
 
     fontconfig.defaultFonts = {
       monospace = [ "JetBrainsMono Nerd Font" ];
