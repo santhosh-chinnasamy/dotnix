@@ -272,10 +272,10 @@ hl.bind("ALT + right", hl.dsp.send_shortcut({ mods = "CONTROL", key = "Right" })
 hl.bind("ALT + Space", hl.dsp.global("anomaly.hex:dictation"), {
 	description = "Dictation (Hex)",
 })
-hl.bind("F12", hl.dsp.global("anomaly.hex:capture"), {
+hl.bind(main_mod .. " + F12", hl.dsp.global("anomaly.hex:capture"), {
 	description = "Annotate (Hex)",
 })
-hl.bind("F10", hl.dsp.global("anomaly.hex:terminal-paste"), {
+hl.bind(main_mod .. " + F10", hl.dsp.global("anomaly.hex:terminal-paste"), {
 	description = "Dictation into terminal (Hex)",
 })
 hl.bind(main_mod .. " + CTRL + X", hl.dsp.exec_cmd("hex dictation toggle"), {
@@ -287,11 +287,11 @@ hl.bind(main_mod .. " + CTRL + SHIFT + X", hl.dsp.exec_cmd("hex dictation cancel
 hl.bind(main_mod .. " + CTRL + ALT + X", hl.dsp.exec_cmd("hex window show settings"), {
 	description = "Hex settings",
 })
-hl.bind("F9", hl.dsp.exec_cmd("hex dictation start"), {
+hl.bind(main_mod .. " + F9", hl.dsp.exec_cmd("hex dictation start"), {
 	description = "Dictation start (hold)",
 	locked = true,
 })
-hl.bind("F9", hl.dsp.exec_cmd("hex dictation stop"), {
+hl.bind(main_mod .. " + F9", hl.dsp.exec_cmd("hex dictation stop"), {
 	description = "Dictation stop (release)",
 	release = true,
 	locked = true,
@@ -316,6 +316,13 @@ hl.bind(main_mod .. " + SHIFT + 4", hl.dsp.exec_cmd("hypr-screenshot-region"), {
 })
 hl.bind(main_mod .. " + SHIFT + 5", hl.dsp.exec_cmd("hypr-screenrecord menu"), {
 	description = "Record region / monitor / window",
+})
+-- Bare function keys (Hex moved to Super+Fn): Satty annotate flow
+hl.bind("F9", hl.dsp.exec_cmd("hypr-screenshot-full"), {
+	description = "Screenshot full → Satty",
+})
+hl.bind("F10", hl.dsp.exec_cmd("hypr-screenshot-region"), {
+	description = "Screenshot region → Satty",
 })
 
 --------------------------------------------------------------------
@@ -393,9 +400,12 @@ if shell == "dms" then
 		locked = true,
 	})
 
-	hl.bind("Print", hl.dsp.exec_cmd("dms screenshot"), { description = "Screenshot" })
-	hl.bind("SHIFT + Print", hl.dsp.exec_cmd("dms screenshot full"), { description = "Screenshot full" })
-	hl.bind(main_mod .. " + CTRL + ALT + C", hl.dsp.exec_cmd("dms screenshot"), { description = "Screenshot" })
+	hl.bind("Print", hl.dsp.exec_cmd("hypr-screenshot-region"), {
+		description = "Screenshot region → Satty",
+	})
+	hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hypr-screenshot-full"), {
+		description = "Screenshot full → Satty",
+	})
 elseif shell == "noctalia" then
 	hl.bind(main_mod .. " + K", hl.dsp.exec_cmd("hypr-keybinds-help"), {
 		description = "Keybind cheatsheet",
