@@ -154,9 +154,10 @@ in
         dankLauncherV2Size = "micro";
         launcherLogoMode = "os";
 
-        # Dash (clock click): cards fill the overview grid left-to-right.
-        # Clock + sysmon form a slim header row (2x1 each renders cleanly;
-        # taller boxes wrap the big digital time and squeeze the bars).
+        # Dash (clock click): two aligned rows of 6 units.
+        # Row 1: clock + sysmon + media. Row 2: notifications + calendar.
+        # (Media's native size is 2x1; taller boxes wrap the big digital
+        # time and squeeze sysmon's bars.)
         dashCards = [
           {
             id = "clock";
@@ -169,6 +170,11 @@ in
             h = 1;
           }
           {
+            id = "media";
+            w = 2;
+            h = 1;
+          }
+          {
             id = "notifications";
             w = 3;
             h = 5;
@@ -177,11 +183,6 @@ in
             id = "calendar";
             w = 3;
             h = 3;
-          }
-          {
-            id = "media";
-            w = 3;
-            h = 1;
           }
         ];
         # Wellbeing is a tab, not a card. Weather tab stays off to match
