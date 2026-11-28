@@ -129,6 +129,11 @@ in
         # Notifications: body/View should invoke the default action (focus app).
         # Pair with Hyprland misc.focus_on_activate so the raise actually switches workspace.
         notificationPopupBodyInvokesAction = true;
+        # Normal popups linger 8s (default 5s is easy to miss); critical stays sticky.
+        notificationTimeoutNormal = 8000;
+        # Progress bar shows remaining time; popups follow focus on the DP-1 + eDP-1 setup.
+        notificationShowTimeoutBar = true;
+        notificationFocusedMonitor = true;
 
         # Workspaces & Launcher
         showWorkspaceIndex = true;
