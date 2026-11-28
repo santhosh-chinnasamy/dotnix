@@ -13,6 +13,15 @@ in
     description = "The active Wayland desktop shell suite.";
   };
 
+  options.custom.desktop.launcher = lib.mkOption {
+    type = lib.types.enum [
+      "walker"
+      "dms"
+    ];
+    default = "walker";
+    description = "Which launcher Super+Space opens. Walker stays installed for the tools/symbols menus either way.";
+  };
+
   config = {
     systemd.user.targets.hyprland-session = lib.mkIf (cfg.shell != "none") {
       Unit = {
@@ -26,6 +35,7 @@ in
     xdg.configFile."hypr/config/constants.lua".text = ''
       return {
         shell = "${cfg.shell}",
+        launcher = "${cfg.launcher}",
         ipc = "${
           if cfg.shell == "dms" then
             "dms ipc call "
