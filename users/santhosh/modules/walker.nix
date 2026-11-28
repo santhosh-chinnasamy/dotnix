@@ -78,7 +78,9 @@ let
   '';
 in
 {
-  # Walker + Elephant replace the DMS/Noctalia app launcher (Super+Space).
+  # Walker is the default Super+Space launcher (custom.desktop.launcher);
+  # its tools/symbols/windows menus stay available even when DMS spotlight
+  # is chosen as the main launcher. Elephant backs the menus.
   services.elephant.enable = true;
 
   services.walker = {

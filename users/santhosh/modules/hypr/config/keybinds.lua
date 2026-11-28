@@ -6,6 +6,7 @@ local constants = require("config.constants")
 local main_mod = "SUPER"
 local ipc = constants.ipc
 local shell = constants.shell
+local launcher = constants.launcher
 
 --------------------------------------------------------------------
 -- Applications
@@ -30,9 +31,15 @@ hl.bind(main_mod .. " + SHIFT + ALT + G", hl.dsp.exec_cmd("floating-tui lazygit"
 hl.bind(main_mod .. " + SHIFT + Space", hl.dsp.exec_cmd("walker -s tools"), { description = "Tools menu" })
 
 --------------------------------------------------------------------
--- Launcher (Walker) + shell chrome
+-- Launcher (Walker or DMS spotlight, via custom.desktop.launcher) + shell chrome
 --------------------------------------------------------------------
-hl.bind(main_mod .. " + Space", hl.dsp.exec_cmd("walker"), { description = "Walker launcher" })
+if launcher == "dms" then
+	hl.bind(main_mod .. " + Space", hl.dsp.exec_cmd(ipc .. "spotlight-bar toggle"), {
+		description = "DMS spotlight bar",
+	})
+else
+	hl.bind(main_mod .. " + Space", hl.dsp.exec_cmd("walker"), { description = "Walker launcher" })
+end
 -- Snappy Switcher: hold Super, tap Tab, release Super to focus.
 hl.bind(main_mod .. " + Tab", hl.dsp.exec_cmd("snappy-switcher next --mod super"), {
 	description = "App switcher",
@@ -312,7 +319,8 @@ hl.bind(main_mod .. " + SHIFT + 5", hl.dsp.exec_cmd("hypr-screenrecord menu"), {
 })
 
 --------------------------------------------------------------------
--- Shell-specific (DMS / Noctalia) — Super+Tab is Snappy; launcher is Walker
+-- Shell-specific (DMS / Noctalia) — Super+Tab is Snappy; Super+Space is the
+-- configured launcher (Walker or DMS spotlight, see above)
 --------------------------------------------------------------------
 if shell == "dms" then
 	-- Grouped cheatsheet (all Hyprland binds, curated categories). The wrapper
@@ -323,9 +331,6 @@ if shell == "dms" then
 	})
 	hl.bind(main_mod .. " + SHIFT + K", hl.dsp.exec_cmd("hypr-keybinds-help"), {
 		description = "Keybind cheatsheet (markdown)",
-	})
-	hl.bind(main_mod .. " + ALT + Space", hl.dsp.exec_cmd(ipc .. "spotlight-bar toggle"), {
-		description = "DMS spotlight bar",
 	})
 	hl.bind(main_mod .. " + comma", hl.dsp.exec_cmd(ipc .. "settings focusOrToggle"), {
 		description = "Settings",
