@@ -149,6 +149,64 @@ in
         dankLauncherV2Size = "micro";
         launcherLogoMode = "os";
 
+        # Dash (clock click): cards fill the overview grid left-to-right.
+        # sysmon sits under the clock so the middle column isn't empty.
+        dashCards = [
+          {
+            id = "clock";
+            w = 2;
+            h = 2;
+          }
+          {
+            id = "sysmon";
+            w = 2;
+            h = 2;
+          }
+          {
+            id = "notifications";
+            w = 3;
+            h = 5;
+          }
+          {
+            id = "calendar";
+            w = 3;
+            h = 3;
+          }
+          {
+            id = "media";
+            w = 3;
+            h = 1;
+          }
+        ];
+        # Wellbeing is a tab, not a card. Weather tab stays off to match
+        # weatherEnabled = false; notifications live in the grid card.
+        dashTabs = [
+          {
+            id = "overview";
+            enabled = true;
+          }
+          {
+            id = "media";
+            enabled = true;
+          }
+          {
+            id = "wallpaper";
+            enabled = true;
+          }
+          {
+            id = "weather";
+            enabled = false;
+          }
+          {
+            id = "wellbeing";
+            enabled = true;
+          }
+          {
+            id = "notifications";
+            enabled = false;
+          }
+        ];
+
         # System & Battery
         weatherEnabled = false;
         soundLogin = true;
