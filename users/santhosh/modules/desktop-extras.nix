@@ -111,9 +111,11 @@ let
       outdir="''${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
       mkdir -p "$outdir"
       outfile="$outdir/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"
-      # Focused monitor geometry via hyprctl (shell-agnostic; no DMS/Noctalia).
-      mon="$(hyprctl monitors -j | jq -r '.[] | select(.focused) | "\(.x),\(.y) \(.width)x\(.height)"')"
-      grim -g "$mon" -t ppm - | satty --filename - --fullscreen --output-filename "$outfile" --copy-command wl-copy
+      # Capture focused monitor by output name so grim handles HiDPI scaling natively.
+      # Satty auto-fits the image (config: no input-scale) and opens as a window at
+      # most 80% of the screen, so the whole shot and the toolbars stay visible.
+      mon="$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')"
+      grim -o "$mon" -t ppm - | satty --filename - --output-filename "$outfile" --copy-command wl-copy
     '';
   };
 
@@ -290,4 +292,13 @@ in
     };
     tray = true;
   };
+
+  xdg.configFile."satty/config.toml".text = ''
+    [general]
+    early-exit = true
+    copy-command = "wl-copy"
+    # Smart resize caps the window at 80% of the monitor, so Satty opens below
+    # the DMS top bar instead of under it.
+    resize = { mode = "smart" }
+  '';
 }
