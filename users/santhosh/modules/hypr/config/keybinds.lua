@@ -400,13 +400,6 @@ if shell == "dms" then
 		description = "Previous track",
 		locked = true,
 	})
-
-	hl.bind("Print", hl.dsp.exec_cmd("hypr-screenshot-region"), {
-		description = "Screenshot region → Satty",
-	})
-	hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hypr-screenshot-full"), {
-		description = "Screenshot full → Satty",
-	})
 elseif shell == "noctalia" then
 	hl.bind(main_mod .. " + K", hl.dsp.exec_cmd("hypr-keybinds-help"), {
 		description = "Keybind cheatsheet",
@@ -434,19 +427,6 @@ elseif shell == "noctalia" then
 	hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { description = "Play / pause" })
 	hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { description = "Next track" })
 	hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { description = "Previous track" })
-
-	hl.bind(
-		"SHIFT + Print",
-		hl.dsp.exec_cmd("sh -c 'grimblast copy screen && notify-send \"Copied Screen\"'"),
-		{ description = "Screenshot full" }
-	)
-	hl.bind(
-		"Print",
-		hl.dsp.exec_cmd(
-			[[sh -c 'FILE=~/Pictures/Screenshots_$(date +%Y-%m-%d_%H-%M-%S).png && grimblast save screen $FILE && notify-send "Screenshot saved"']]
-		),
-		{ description = "Screenshot" }
-	)
 else
 	hl.bind(main_mod .. " + K", hl.dsp.exec_cmd("hypr-keybinds-help"), {
 		description = "Keybind cheatsheet",
