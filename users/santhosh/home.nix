@@ -112,6 +112,6 @@
   # Active Wayland desktop shell: "dms" | "noctalia" | "none"
   custom.desktop.shell = "dms";
   # Super+Space launcher: "walker" | "dms" (spotlight-bar)
-  custom.desktop.launcher = "walker";
+  custom.desktop.launcher = "dms";
   custom.desktop.quakeConsole.terminal = "ghostty";
 }
