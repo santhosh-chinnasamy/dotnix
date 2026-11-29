@@ -46,6 +46,7 @@
     hex = {
       url = "github:anomalyco/hex";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
     # Update: nix flake update snappy-switcher
     snappy-switcher = {
