@@ -19,12 +19,46 @@
   nixpkgs.hostPlatform = "aarch64-darwin";
   nixpkgs.config.allowUnfree = true;
 
+  launchd.daemons.limit-maxfiles = {
+    serviceConfig = {
+      Label = "limit.maxfiles";
+      ProgramArguments = [
+        "/bin/launchctl"
+        "limit"
+        "maxfiles"
+        "65536"
+        "524288"
+      ];
+      RunAtLoad = true;
+    };
+  };
+
   # Enable system Zsh shell
   programs.zsh.enable = true;
+  # Launch T3 Code (Beta) with the gateway credentials from ~/.envrc. `open`
+  # does not forward shell variables, and a running instance keeps the
+  # environment it started with, so quit it first and pass them with --env.
+  environment.systemPackages = [
+    (pkgs.writeShellScriptBin "t3-code" ''
+      source ~/.envrc
+
+      app='T3 Code \(Beta\)\.app/Contents/MacOS/'
+      if pgrep -f "$app" >/dev/null; then
+        osascript -e 'quit app "T3 Code (Beta)"'
+        while pgrep -f "$app" >/dev/null; do sleep 0.5; done
+      fi
+
+      exec open -n -a 'T3 Code (Beta)' \
+        --env "ANTHROPIC_BASE_URL=$ANTHROPIC_BASE_URL" \
+        --env "ANTHROPIC_AUTH_TOKEN=$ANTHROPIC_AUTH_TOKEN" \
+        --env "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=$CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY"
+    '')
+  ];
 
   # Declarative Homebrew management for macOS GUI Applications
   homebrew = {
     enable = true;
+    enableZshIntegration = true;
     onActivation = {
       autoUpdate = true;
       upgrade = true;
@@ -34,6 +68,18 @@
     taps = [
       {
         name = "TabularisDB/tabularis";
+        trusted = true;
+      }
+      {
+        name = "santhosh-chinnasamy/tap";
+        trusted = true;
+      }
+      {
+        name = "anomalyco/tap";
+        trusted = true;
+      }
+      {
+        name = "netbirdio/tap";
         trusted = true;
       }
     ];
@@ -52,6 +98,14 @@
       "t3-code"
       "cursor-cli"
       "claude-code"
+      "hex"
+      "netbird-ui"
+    ];
+
+    brews = [
+      "terminal-notifier"
+      "cliq"
+      "netbird"
     ];
   };
 

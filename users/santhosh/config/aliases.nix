@@ -41,4 +41,7 @@
   nrd = "npm run start:dev";
   nt = "npm run test";
   nrts = "npm test -- $(git diff --name-only --cached | grep -E '\\.(test|spec)\\.(js|ts)x?$')";
+
+  # linters
+  glintf = "git diff --staged --name-only --diff-filter=ACMR | grep -E '\.(js|jsx|ts|tsx)$' | xargs npx eslint --fix";
 }
